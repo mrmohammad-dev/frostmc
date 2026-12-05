@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrostMC Rank Store | فروشگاه رنک</title>
+<meta name="description" content="فروشگاه رنک‌های سرور ماینکرفت FrostMC">
+<meta name="theme-color" content="#050b1f">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#050b1f;--deep:#0b2a6b;--ice:#9fdcff;--cyan:#22d3ff;--line:rgba(159,220,255,.16);--glass:rgba(12,32,82,.42)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;background:var(--navy);color:#cfe3ff;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.en{font-family:'Sora','Vazirmatn',sans-serif}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 80% 6%,rgba(34,211,255,.2),transparent 70%),radial-gradient(70% 60% at 8% 32%,rgba(24,68,170,.45),transparent 70%),linear-gradient(180deg,#07123a,#050b1f 55%,#030818)}
+.bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(159,220,255,.05) 120px 121px);-webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%)}
+.snow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;background:#e8f7ff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,11,31,.68);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:#fff}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--line),0 0 18px rgba(34,211,255,.35)}
+nav{display:flex;gap:4px}
+nav a{padding:6px 14px;border-radius:999px;font-size:.92rem;color:#b9d6f5;transition:background .25s,color .25s}
+nav a:hover{background:rgba(159,220,255,.1);color:#fff}
+
+/* hero */
+.hero{padding:60px 0 28px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .wrap>*{animation:in .9s both cubic-bezier(.2,.7,.2,1)}
+.hero .wrap>:nth-child(2){animation-delay:.18s}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.3rem,6vw,4rem);line-height:1.12;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 35%,var(--ice));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero p{margin:18px 0 30px;max-width:44ch;font-size:1.08rem;color:#a9c8ee}
+.logo-frame{justify-self:center;width:min(100%,430px);aspect-ratio:1;animation:float 7s ease-in-out infinite!important}
+.logo-frame img{display:block;width:100%;height:100%;border-radius:26px;box-shadow:0 0 0 1px rgba(159,220,255,.35),0 24px 80px rgba(20,90,255,.45),0 0 60px rgba(34,211,255,.18)}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* buttons */
+.btn{--x:50%;--y:50%;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;padding:13px 34px;border:0;border-radius:14px;font:700 1rem 'Vazirmatn',Tahoma,sans-serif;color:#04122e;background:linear-gradient(180deg,#d6f2ff,rgb(var(--rgb,34,211,255)));cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(130px circle at var(--x) var(--y),rgba(255,255,255,.8),transparent 60%);opacity:0;transition:opacity .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--rgb,34,211,255),.45)}
+.btn:hover::after{opacity:1}
+
+/* sections */
+section{padding:56px 0;scroll-margin-top:64px}
+h2{color:#fff;font-weight:800;font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.4}
+.notice{display:flex;align-items:center;gap:10px;margin-top:20px;padding:15px 20px;border-radius:16px;border:1px solid rgba(255,200,100,.5);background:linear-gradient(90deg,rgba(255,196,80,.14),rgba(255,196,80,.04));color:#ffe7b3;font-weight:700;box-shadow:0 0 40px rgba(255,190,80,.08)}
+
+/* rank cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;padding-top:12px}
+.card{--rgb:159,220,255;--bgc:#0a1d4d;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 24px 26px;border-radius:24px;border:1px solid rgba(var(--rgb),.28);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 40%),var(--bgc);overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none}
+.card>*{position:relative}
+.card:hover{transform:translateY(-6px);border-color:rgba(var(--rgb),.7);box-shadow:0 26px 70px rgba(var(--rgb),.22)}
+.vip::before{background:repeating-linear-gradient(135deg,rgba(var(--rgb),.08) 0 1px,transparent 1px 16px);-webkit-mask:linear-gradient(#000,transparent 75%);mask:linear-gradient(#000,transparent 75%)}
+.plus{--rgb:34,211,255;--bgc:#06296b;transform:translateY(-12px);border-color:rgba(34,211,255,.6);box-shadow:0 30px 80px rgba(34,211,255,.22)}
+.plus:hover{transform:translateY(-18px)}
+.plus::before{background:radial-gradient(circle at 50% 0,rgba(34,211,255,.38),transparent 62%)}
+.spn{--rgb:236,247,255;--bgc:#0f1f56}
+.spn::before{background:linear-gradient(180deg,rgba(255,255,255,.15),transparent 45%),radial-gradient(circle at 100% 100%,rgba(159,220,255,.18),transparent 55%)}
+.ico{width:68px;height:68px;display:grid;place-items:center;border-radius:20px;color:rgb(var(--rgb));background:rgba(var(--rgb),.12);border:1px solid rgba(var(--rgb),.35);box-shadow:0 0 28px rgba(var(--rgb),.25)}
+.ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rname{margin:18px 0 2px;font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;letter-spacing:.04em;color:#fff}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.price b{font-size:2.7rem;font-weight:800;line-height:1.2;color:#fff;text-shadow:0 0 24px rgba(var(--rgb),.55)}
+.price span{font-weight:700;color:rgb(var(--rgb))}
+.per{margin-bottom:26px;font-size:.88rem;color:#8fb1dc}
+.card .btn{margin-top:auto;width:100%}
+
+/* guide */
+.steps{display:grid;gap:14px;margin-top:28px;padding:0;list-style:none}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-weight:800;color:#04122e;background:linear-gradient(180deg,#d6f2ff,var(--cyan))}
+.steps b{display:block;color:#fff;font-weight:500}
+.id{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(159,220,255,.45);background:rgba(3,10,30,.55)}
+.id code{font:800 1.35rem 'Sora',sans-serif;color:#fff;letter-spacing:.02em;text-shadow:0 0 18px rgba(34,211,255,.5)}
+.copy{padding:7px 18px;font-size:.9rem;border-radius:10px}
+.must{margin-top:12px;font-size:.93rem;font-weight:700;color:var(--ice)}
+
+/* footer */
+footer{margin-top:24px;padding:26px 0 18px;border-top:1px solid var(--line)}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem;color:#8fb1dc}
+.fb a:hover{color:#fff}
+.fb span{display:flex;align-items:center;gap:8px;font-weight:800;color:#e6f4ff}
+.fb img{width:26px;height:26px;border-radius:7px}
+.fb nav a{padding:0 10px}
+.sig{margin-top:22px;text-align:center;direction:ltr;font-size:.66rem;letter-spacing:.1em;color:rgba(159,220,255,.32)}
+
+/* toast + reveal */
+.toast{position:fixed;inset-inline:0;bottom:24px;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:14px;background:rgba(8,28,70,.94);border:1px solid rgba(34,211,255,.5);color:#fff;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .35s;z-index:50}
+.toast.show{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.plus.rv.in{transform:translateY(-12px)}
+
+@media(max-width:900px){
+ .hero{padding-top:36px}
+ .hero .wrap{grid-template-columns:1fr;gap:30px;text-align:center}
+ .logo-frame{order:-1;width:min(100%,320px)}
+ .hero p{margin-inline:auto}
+ .grid{grid-template-columns:1fr;max-width:440px;margin-inline:auto}
+ .plus,.plus.rv.in{transform:none}
+ .plus:hover{transform:translateY(-6px)}
+}
+@media(max-width:420px){
+ .brand{font-size:1.05rem}
+ nav a{padding:6px 10px;font-size:.85rem}
+ .price b{font-size:2.4rem}
+ .id code{font-size:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="bg"></div>
+<div class="snow" aria-hidden="true"></div>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand en" href="#top" aria-label="FrostMC"><img src="logo.png" width="40" height="40" alt="لوگوی FrostMC">FrostMC</a>
+  <nav aria-label="منوی اصلی"><a href="#shop">فروشگاه</a><a href="#guide">راهنمای خرید</a></nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <h1>FrostMC Rank Store</h1>
+    <p>رنک موردنظر خود را انتخاب کنید و خرید را در چند مرحله ساده از طریق درگاه پرداخت انجام دهید.</p>
+    <a class="btn" href="#shop">مشاهده رنک‌ها</a>
+   </div>
+   <figure class="logo-frame"><img src="logo.png" width="1254" height="1254" alt="لوگوی FrostMC"></figure>
+  </div>
+ </div>
+
+ <section id="shop">
+  <div class="wrap">
+   <h2 class="rv">فروشگاه رنک‌ها</h2>
+   <div class="notice rv" role="note">⚠️ توجه: تمامی رنک‌ها به صورت ماهانه هستند.</div>
+   <div class="grid">
+    <article class="card vip rv">
+     <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
+     <h3 class="rname">VIP</h3>
+     <p class="price"><b>۵۰,۰۰۰</b><span>تومان</span></p>
+     <p class="per">اشتراک ماهانه</p>
+     <a class="btn" href="https://daramet.com/Sultan2" target="_blank" rel="noopener noreferrer">خرید VIP</a>
+    </article>
+    <article class="card plus rv" style="--d:.12s">
+     <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></svg></div>
+     <h3 class="rname">VIP+</h3>
+     <p class="price"><b>۱۰۰,۰۰۰</b><span>تومان</span></p>
+     <p class="per">اشتراک ماهانه</p>
+     <a class="btn" href="https://daramet.com/Sultan2" target="_blank" rel="noopener noreferrer">خرید VIP+</a>
+    </article>
+    <article class="card spn rv" style="--d:.24s">
+     <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11z"/></svg></div>
+     <h3 class="rname">SPONSER</h3>
+     <p class="price"><b>۵۰۰,۰۰۰</b><span>تومان</span></p>
+     <p class="per">اشتراک ماهانه</p>
+     <a class="btn" href="https://daramet.com/Sultan2" target="_blank" rel="noopener noreferrer">خرید SPONSER</a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="guide">
+  <div class="wrap">
+   <h2 class="rv">راهنمای خرید</h2>
+   <ol class="steps">
+    <li class="rv"><span class="n">۱</span><b>رنک موردنظر خود را انتخاب کنید.</b></li>
+    <li class="rv" style="--d:.1s"><span class="n">۲</span><b>روی دکمه خرید کلیک کرده و پرداخت را از طریق درگاه انجام دهید.</b></li>
+    <li class="rv" style="--d:.2s"><span class="n">۳</span>
+     <div>
+      <b>پس از پرداخت، رسید خود را به آیدی زیر در روبیکا ارسال کنید:</b>
+      <div class="id"><code dir="ltr">@Ab_110pvp</code><button class="btn copy" id="copy" type="button">کپی آیدی</button></div>
+      <p class="must">ارسال رسید برای پیگیری خرید ضروری است.</p>
+     </div>
+    </li>
+   </ol>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fb">
+   <span class="en"><img src="logo.png" width="26" height="26" alt="">FrostMC</span>
+   <nav><a href="#shop">فروشگاه</a><a href="#guide">راهنمای خرید</a></nav>
+  </div>
+  <p class="sig en">Developed by mrmohammad_dev</p>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+
+ // برف آرام پس‌زمینه
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const sn=$('.snow');
+  for(let i=0;i<26;i++){
+   const e=document.createElement('i'),s=2+Math.random()*4;
+   e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${Math.random()*80-40}px;animation-duration:${14+Math.random()*18}s;animation-delay:-${Math.random()*30}s;opacity:${.22+Math.random()*.4}`;
+   sn.appendChild(e);
+  }
+ }
+
+ // ورود نرم هنگام اسکرول
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+ // نور دکمه‌ها هنگام هاور
+ document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointermove',e=>{
+  const r=b.getBoundingClientRect();
+  b.style.setProperty('--x',e.clientX-r.left+'px');
+  b.style.setProperty('--y',e.clientY-r.top+'px');
+ }));
+
+ // کپی آیدی روبیکا
+ const t=$('#toast'),cb=$('#copy');let tm;
+ const toast=m=>{t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2400)};
+ cb.addEventListener('click',async()=>{
+  const v='@Ab_110pvp';let ok=false;
+  try{await navigator.clipboard.writeText(v);ok=true}
+  catch(_){
+   const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';
+   document.body.appendChild(a);a.select();
+   try{ok=document.execCommand('copy')}catch(_){}
+   a.remove();
+  }
+  toast(ok?'آیدی روبیکا با موفقیت کپی شد ✓':'کپی انجام نشد؛ آیدی را به‌صورت دستی کپی کنید.');
+  if(ok){cb.textContent='کپی شد ✓';setTimeout(()=>cb.textContent='کپی آیدی',2000)}
+ });
+})();
+</script>
+</body>
+</html>
